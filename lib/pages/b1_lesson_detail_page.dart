@@ -7,6 +7,7 @@ import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../data/levels/b1/b1_lesson_01_data.dart';
+import '../widgets/meow_ui.dart';
 
 class B1LessonDetailPage extends StatefulWidget {
   const B1LessonDetailPage({super.key});
@@ -912,11 +913,11 @@ class _B1LessonDetailPageState extends State<B1LessonDetailPage> {
                   ],
                 ),
                 const SizedBox(height: 8),
-                LinearProgressIndicator(
+                MeowProgressIndicator(
                   value: (_stage + 1) / 14,
                   minHeight: 7,
-                  borderRadius: BorderRadius.circular(20),
                   color: lavender,
+                  backgroundColor: lavender.withOpacity(0.14),
                 ),
               ],
             ),
@@ -2102,16 +2103,12 @@ class _B1LessonDetailPageState extends State<B1LessonDetailPage> {
   }
 
   Widget _recognizedTextBox() {
-    return Container(
-      width: double.infinity,
-      margin:
-          const EdgeInsets.only(top: 10),
+    return MeowCard(
+      margin: const EdgeInsets.only(top: 10),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: lavender.withOpacity(0.12),
-        borderRadius:
-            BorderRadius.circular(12),
-      ),
+      radius: 14,
+      backgroundColor: lavender.withOpacity(0.12),
+      borderColor: lavender.withOpacity(0.18),
       child: Text(
         'You said: $_recognizedText',
       ),
@@ -2119,14 +2116,16 @@ class _B1LessonDetailPageState extends State<B1LessonDetailPage> {
   }
 
   Widget _contentCard(Widget child) {
-    return Card(
-      margin:
-          const EdgeInsets.only(bottom: 12),
-      elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: child,
+    return MeowCard(
+      margin: const EdgeInsets.only(
+        bottom: MeowUiTokens.cardSpacing,
       ),
+      padding: const EdgeInsets.all(
+        MeowUiTokens.lessonCardPadding,
+      ),
+      radius: MeowUiTokens.lessonCardRadius,
+      borderColor: MeowUiTokens.neutralBorder,
+      child: child,
     );
   }
 
@@ -2156,19 +2155,8 @@ class _B1LessonDetailPageState extends State<B1LessonDetailPage> {
 
   Widget _sectionLabel(String text) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        4,
-        6,
-        4,
-        6,
-      ),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
+      child: MeowSectionHeading(title: text),
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/levels/b1/b1_lessons.dart';
 import '../data/levels/b1/b1_lesson_registry.dart';
 import '../localization.dart';
+import '../widgets/meow_ui.dart';
 import 'b1_lesson_detail_page.dart';
 import 'b1_lesson_02_page.dart';
 import 'b1_practice_lesson_page.dart';
@@ -196,16 +197,11 @@ class _B1PageState extends State<B1Page> {
             ],
           ),
           const SizedBox(height: 9),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 9,
-              backgroundColor: lavender.withAlpha(31),
-              valueColor: const AlwaysStoppedAnimation(
-                lavender,
-              ),
-            ),
+          MeowProgressIndicator(
+            value: progress,
+            color: lavender,
+            backgroundColor: lavender.withAlpha(31),
+            minHeight: 9,
           ),
         ],
       ),
@@ -266,7 +262,7 @@ class _B1PageState extends State<B1Page> {
         : lesson.topicEn;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.only(bottom: MeowUiTokens.cardSpacing),
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
         onTap: unlocked
@@ -275,17 +271,12 @@ class _B1PageState extends State<B1Page> {
         child: AnimatedOpacity(
           duration: const Duration(milliseconds: 200),
           opacity: unlocked ? 1.0 : 0.55,
-          child: Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surface,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: completed
-                    ? Colors.green.withAlpha(56)
-                    : lavender.withAlpha(36),
-              ),
-            ),
+          child: MeowCard(
+            padding: const EdgeInsets.all(MeowUiTokens.lessonCardPadding),
+            radius: MeowUiTokens.lessonCardRadius,
+            borderColor: completed
+                ? Colors.green.withAlpha(56)
+                : MeowUiTokens.neutralBorder,
             child: Row(
               children: [
                 Container(
@@ -377,17 +368,12 @@ class _B1PageState extends State<B1Page> {
       completedLessons.contains(lesson.id.toString()),
     );
 
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: allCompleted
-              ? lavender.withAlpha(64)
-              : Colors.grey.withAlpha(31),
-        ),
-      ),
+    return MeowCard(
+      padding: const EdgeInsets.all(MeowUiTokens.lessonCardPadding),
+      radius: MeowUiTokens.lessonCardRadius,
+      borderColor: allCompleted
+          ? lavender.withAlpha(64)
+          : MeowUiTokens.neutralBorder,
       child: Row(
         children: [
           Container(
