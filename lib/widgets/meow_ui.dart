@@ -106,7 +106,7 @@ class MeowProgressIndicator extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: LinearProgressIndicator(
-        value: value.clamp(0.0, 1.0),
+        value: value.clamp(0.0, 1.0).toDouble(),
         minHeight: minHeight,
         backgroundColor: backgroundColor,
         valueColor: AlwaysStoppedAnimation<Color>(color),
